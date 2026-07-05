@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile Inbox</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Profile Inbox</h1>
+    <a class="btn secondary" id="backProfile">Back to Profile</a>
+  </header>
+
+  <main>
+    <section>
+      <h2>Messages</h2>
+      <div id="messages"></div>
+    </section>
+    <section>
+      <h2>Compose Email / Reply</h2>
+      <form id="replyForm">
+        <label>Channel
+          <select name="channel">
+            <option value="email">Email</option>
+            <option value="sms">SMS</option>
+          </select>
+        </label>
+        <label>Recipient<input name="recipient" placeholder="optional recipient override" /></label>
+        <label>Subject<input name="subject" placeholder="optional subject" /></label>
+        <label>Message<textarea name="body" required></textarea></label>
+        <button class="btn" type="submit">Send Reply</button>
+      </form>
+      <p id="status"></p>
+    </section>
+  </main>
+
+  <script src="/inbox.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile Detail</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Profile Detail</h1>
+    <a class="btn secondary" href="/">Back to Dashboard</a>
+  </header>
+
+  <main>
+    <section>
+      <h2>Profile</h2>
+
+      <div class="profile-summary-card">
+        <h3>Current Stored Profile Information</h3>
+        <ul id="profileSummaryList" class="profile-summary-list"></ul>
+      </div>
+
+      <form id="profileForm"></form>
+      <button id="saveBtn" class="btn">Save Profile</button>
+      <button id="verifySsnBtn" class="btn secondary">Verify SSN Number</button>
+      <div id="ssnVerificationResults"></div>
+      <p id="status"></p>
+    </section>
+
+    <section>
+      <h2>Validate Personal and Employment Information</h2>
+      <div class="validation-actions">
+        <button class="btn secondary validation-btn" data-provider="skip_trace">1) Apify Skip Trace</button>
+        <button class="btn secondary validation-btn" data-provider="fast_people_search">2) Fast People Search</button>
+        <button class="btn secondary validation-btn" data-provider="fast_background_search">3) Fast Background Search</button>
+        <button class="btn secondary validation-btn" data-provider="linkedin_profile_search">4) LinkedIn Profile Search</button>
+      </div>
+      <div id="validationStatus"></div>
+      <div id="validationResults"></div>
+      <div id="selectedResultActions" style="display:none;">
+        <button id="applySelectedBtn" class="btn">Apply Selected Match Data to Form</button>
+      </div>
+    </section>
+
+    <section>
+      <button id="enrollBtn" class="btn">Start Enrollment Automation</button>
+    </section>
+
+    <section>
+      <h2>Inbox (Email + SMS)</h2>
+      <a class="btn secondary" id="openInbox">Open Inbox View</a>
+      <div id="messages"></div>
+    </section>
+  </main>
+
+  <script src="/profile.js"></script>
+</body>
+</html>

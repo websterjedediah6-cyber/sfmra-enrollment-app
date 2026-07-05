@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SFMRA Enrollment - Landing</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>SFMRA Enrollment Dashboard</h1>
+    <div style="display:flex; gap:8px; align-items:center; flex-wrap: wrap;">
+      <a class="btn" href="/onboard.html">+ Onboard New Profile</a>
+      <button class="btn secondary" id="importKnowBtn" type="button">Import from success.php</button>
+      <input id="csvFileInput" type="file" accept=".csv,text/csv" />
+      <button class="btn secondary" id="importCsvBtn" type="button">Upload CSV</button>
+    </div>
+  </header>
+
+  <main>
+    <p id="importStatus" style="margin:0 0 12px 0; color:#444;"></p>
+    <div class="table-controls">
+      <label class="toggle-inline">
+        <input type="checkbox" id="hideTestEntriesToggle" />
+        Hide test entries
+      </label>
+    </div>
+    <table id="profilesTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>DOB</th>
+          <th>Email Alias</th>
+          <th>DID</th>
+          <th>Validation</th>
+          <th>Enrollment</th>
+          <th>Updated</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </main>
+
+  <script src="/main.js"></script>
+</body>
+</html>

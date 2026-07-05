@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Onboard Profile</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Onboard New Profile</h1>
+    <a class="btn secondary" href="/">Back to Dashboard</a>
+  </header>
+
+  <main>
+    <form id="onboardForm">
+      <div class="grid">
+        <label>First Name<input name="first_name" required /></label>
+        <label>Last Name<input name="last_name" required /></label>
+        <label>DOB (YYYY-MM-DD)<input name="dob" required placeholder="1990-01-31" /></label>
+        <label>Address<input name="address" /></label>
+        <label>City<input name="city" /></label>
+        <label>State<input name="state" maxlength="2" /></label>
+        <label>Zip<input name="zip" /></label>
+        <label>Employer<input name="employer" /></label>
+        <label>SSN
+          <div class="ssn-row">
+            <input id="ssnInput" name="ssn" type="password" placeholder="123-45-6789" />
+            <button id="toggleSsnBtn" type="button" class="btn secondary">Show</button>
+          </div>
+        </label>
+      </div>
+      <label>Notes<textarea name="notes"></textarea></label>
+      <button class="btn" type="submit">Save Profile</button>
+      <p id="status"></p>
+    </form>
+  </main>
+
+  <script src="/onboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "SFMRA: Start Server",
+      "type": "shell",
+      "command": "npm run start",
+      "options": {
+        "cwd": "${workspaceFolder}/sfmra-enrollment-app"
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "SFMRA: Open UI",
+      "type": "shell",
+      "command": "npm run open:ui",
+      "options": {
+        "cwd": "${workspaceFolder}/sfmra-enrollment-app"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "SFMRA: Run Server + Open UI",
+      "dependsOn": [
+        "SFMRA: Start Server",
+        "SFMRA: Open UI"
+      ],
+      "dependsOrder": "sequence",
+      "problemMatcher": []
+    },
+    {
+      "label": "SFMRA: Clean Run (Kill 3000 + Start + Open Clean UI)",
+      "type": "shell",
+      "command": "npm run kill:3000 && nohup npm run start >/tmp/sfmra-server.log 2>&1 & sleep 2 && ./scripts/open-clean-ui.sh",
+      "options": {
+        "cwd": "${workspaceFolder}/sfmra-enrollment-app"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

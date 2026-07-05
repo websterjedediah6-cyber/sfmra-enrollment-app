@@ -1,0 +1,25 @@
+{
+  "name": "sfmra-enrollment-app",
+  "version": "1.0.0",
+  "description": "Secure scaffold for SFMRA enrollment workflow",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "kill:3000": "pids=$(lsof -tiTCP:3000 -sTCP:LISTEN 2>/dev/null); if [ -n \"$pids\" ]; then echo \"$pids\" | xargs kill -9; fi; true",
+    "kill:node:sfmra": "pkill -f \"node server.js\" 2>/dev/null || true",
+    "clean:start": "npm run kill:node:sfmra && npm run kill:3000 && npm run start",
+    "health:3000": "curl -sS -i http://127.0.0.1:3000/api/profiles",
+    "dev:clean": "npm run clean:start",
+    "open:ui": "open http://localhost:3000",
+    "run:all": "npm run kill:node:sfmra && npm run kill:3000 && (npm run start & sleep 2 && npm run open:ui)",
+    "automation:sfmra": "node automation/runSfmraEnrollment.js"
+  },
+  "dependencies": {
+    "sqlite3": "^5.1.7",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "helmet": "^7.1.0",
+    "morgan": "^1.10.0",
+    "playwright": "^1.54.2"
+  }
+}

@@ -1,0 +1,57 @@
+:root { font-family: Arial, sans-serif; }
+body { margin: 0; background: #f6f8fa; color: #1f2937; }
+header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 24px; background: #111827; color: #fff;
+}
+main { padding: 20px 24px; }
+.table-controls { margin: 0 0 12px 0; }
+.toggle-inline { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
+.btn {
+  background: #2563eb; color: #fff; padding: 10px 14px;
+  text-decoration: none; border: none; border-radius: 6px; cursor: pointer;
+  display: inline-block; margin-right: 8px;
+}
+.btn.secondary { background: #4b5563; }
+table {
+  width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden;
+}
+th, td { border-bottom: 1px solid #e5e7eb; padding: 10px; text-align: left; }
+tr.clickable:hover { background: #eff6ff; cursor: pointer; }
+form { background: #fff; padding: 16px; border-radius: 8px; }
+.grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+label { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.ssn-row { display: flex; gap: 8px; align-items: center; }
+.ssn-row input { flex: 1; }
+input, textarea, select {
+  padding: 8px; border: 1px solid #d1d5db; border-radius: 6px;
+}
+#messages .msg {
+  background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px; margin-bottom: 8px;
+}
+.validation-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.validation-result.selected { border-color: #2563eb; background: #eff6ff; }
+#validationStatus { margin: 8px 0; font-weight: 600; }
+
+.profile-summary-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+.profile-summary-card h3 {
+  margin: 0 0 10px 0;
+}
+.profile-summary-list {
+  margin: 0;
+  padding-left: 20px;
+}
+.profile-summary-list li {
+  margin-bottom: 6px;
+}
+.missing-field-label,
+.missing-field-value {
+  color: #dc2626;
+  font-weight: 700;
+}
